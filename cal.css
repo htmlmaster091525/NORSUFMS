@@ -1,0 +1,87 @@
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0d1b2a; /* Dark blue background */
+    margin: 20px;
+    color: #ffffff; /* White text for contrast */
+  }
+
+  h1 {
+    color: #bbdefb;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  #calendar {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #bbdefb; /* Light blue calendar background */
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .fc-toolbar-title {
+    font-size: 24px;
+    color: #0d47a1;
+  }
+
+  .fc-button {
+    background-color: #1976d2;
+    border: none;
+    color: #fff;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+  }
+
+  .fc-button:hover {
+    background-color: #1565c0;
+  }
+
+  .fc .fc-col-header-cell-cushion {
+    color: #0d47a1;
+    font-weight: bold;
+  }
+
+  .fc .fc-daygrid-day-frame {
+    background-color: #e3f2fd; /* Light blue cell background */
+    border: 1px solid #90caf9;
+  }
+
+  .fc-daygrid-day-number {
+    color: #0d47a1;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .fc-daygrid-event {
+    background-color: #2b3b6a !important;
+    border: none;
+    color: #ffffff !important;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 13px;
+    margin-bottom: 4px;
+    white-space: normal;
+  }
+
+  .fc-daygrid-event > div {
+    white-space: normal !important;
+  }
+
+  .event-title {
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .event-facility {
+    font-style: italic;
+    font-size: 12px;
+  }
+
+  .event-time {
+    font-size: 12px;
+  }
+</style>

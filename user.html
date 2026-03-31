@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Calendar</title>
+  <link rel="stylesheet" href="user_styles.css">
+</head>
+<body>
+  <h1>User Calendar</h1>
+  
+  <div id="calendar">
+    <!-- Calendar sections for each facility will be displayed here -->
+  </div>
+  
+  <script>
+    const calendar = document.getElementById('calendar');
+
+    // Function to create a table for a specific facility
+    function createFacilityTable(facility, events) {
+      const section = document.createElement('div');
+      section.classList.add('facility-section');
+      section.innerHTML = `<h2>${facility}</h2><table><thead><tr><th>Date</th><th>Time</th><th>Event</th></tr></thead><tbody></tbody></table>`;
+      const tbody = section.querySelector('tbody');
+      
+      events.forEach(event => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${event.date}</td>
+          <td>${event.time}</td>
+          <td>${event.description}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      calendar.appendChild(section);
+    }
+
+    // Load and display events for each facility
+    function loadEvents() {
+      const events = JSON.parse(localStorage.getItem('calendarEvents')) || [];
+      const facilities = ['Gym', 'Arena', 'AVR', 'Stadium'];
+
+      // Create a table for each facility
+      facilities.forEach(facility => {
+        const facilityEvents = events.filter(event => event.facility === facility);
+        if (facilityEvents.length > 0) {
+          createFacilityTable(facility, facilityEvents);
+        }
+      });
+    }
+
+    // Load events when the page is loaded
+    loadEvents();
+  </script>
+  <a href="http://localhost/group%20activity/final%20program%20php/index.html" class="go-back-button">X</a>
+</body>
+</html>

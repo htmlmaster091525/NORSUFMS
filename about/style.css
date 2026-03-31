@@ -1,0 +1,120 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif;
+    text-decoration: none;
+}
+
+.team {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(#1a237e, #0f051d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #fff;
+}
+
+.team-content {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, auto));
+    align-items: center;
+    gap: 5rem;
+    text-align: center;
+    margin-top: 4rem;
+    position: relative; /* Add relative positioning to the parent container */
+}
+
+.team-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.center h1 {
+    color: #fff;
+    font-size: 4rem;
+    text-align: center;
+}
+
+.box {
+    padding: 16px;
+    background: #1a237e;
+    border-radius: 15px;
+    transition: transform 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    position: relative; /* Keep it relatively positioned */
+    overflow: hidden;
+    height: 220px; /* Initial height for the box */
+    max-height: 350px; /* Prevent height from going beyond this */
+}
+
+.box h3 {
+    font-size: 23px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+    opacity: 0; /* Initially hide the text */
+    visibility: hidden; /* Make text invisible */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.box h5 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #b7b4bb;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    opacity: 0; /* Initially hide the text */
+    visibility: hidden; /* Make text invisible */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-10px);
+    cursor: pointer;
+    height: 350px; /* Expand the height of the box on hover */
+}
+
+.box:hover h3,
+.box:hover h5 {
+    opacity: 1; /* Show the text when hovered */
+    visibility: visible; /* Make the text visible */
+}
+
+@media(max-width: 1240px) {
+    .team {
+        width: 100%;
+        height: auto;
+        padding: 90px 2%;
+    }
+
+    .center h1 {
+        font-size: 3.2rem;
+    }
+}
+.go-back-button {
+position: absolute;
+top: 10px;
+right: 10px;
+width: 40px;
+height: 40px;
+background-color: #1976d2;
+color: #fff;
+text-align: center;
+text-decoration: none;
+border-radius: 50%;
+font-size: 20px;
+line-height: 40px;
+font-weight: bold;
+transition: background-color 0.3s ease;
+}
+.go-back-button:hover {
+ background-color: #0d47a1;
+}

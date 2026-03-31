@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Calendar</title>
+  <link rel="stylesheet" href="admin_styles.css"> <!-- Link to external CSS file -->
+</head>
+<body>
+  <h1>Admin Calendar</h1>
+  <div id="calendar">
+    <!-- Events will be added here dynamically -->
+  </div>
+  <button id="addEventButton">Add Event</button>
+  <button id="saveButton">Save Calendar</button>
+  
+  <script>
+    const calendar = document.getElementById('calendar');
+    const addEventButton = document.getElementById('addEventButton');
+    const saveButton = document.getElementById('saveButton');
+
+    // Function to add a new event row with a facility dropdown
+    function addEvent(date = '', time = '', description = '', facility = '') {
+      const eventDiv = document.createElement('div');
+      eventDiv.classList.add('event');
+      eventDiv.innerHTML = `
+        <input type="date" class="date" value="${date}">
+        <input type="text" class="time" placeholder="Time" value="${time}">
+        <input type="text" class="description" placeholder="Event" value="${description}">
+        <select class="facility">
+          <option value="Gym" ${facility === 'Gym' ? 'selected' : ''}>Gym</option>
+          <option value="Arena" ${facility === 'Arena' ? 'selected' : ''}>Arena</option>
+          <option value="AVR" ${facility === 'AVR' ? 'selected' : ''}>AVR</option>
+          <option value="Stadium" ${facility === 'Stadium' ? 'selected' : ''}>Stadium</option>
+        </select>
+        <button class="removeEventButton">Remove</button>
+      `;
+      eventDiv.querySelector('.removeEventButton').addEventListener('click', () => {
+        eventDiv.remove();
+      });
+      calendar.appendChild(eventDiv);
+    }
+
+    // Load existing events from localStorage when the page loads
+    function loadEvents() {
+      const events = JSON.parse(localStorage.getItem('calendarEvents')) || [];
+      events.forEach(event => addEvent(event.date, event.time, event.description, event.facility));
+    }
+
+    // Save events to localStorage
+    saveButton.addEventListener('click', () => {
+      const events = [];
+      document.querySelectorAll('.event').forEach(eventDiv => {
+        const date = eventDiv.querySelector('.date').value;
+        const time = eventDiv.querySelector('.time').value;
+        const description = eventDiv.querySelector('.description').value;
+        const facility = eventDiv.querySelector('.facility').value;
+        if (date && time && description && facility) {
+          events.push({ date, time, description, facility });
+        }
+      });
+      localStorage.setItem('calendarEvents', JSON.stringify(events));
+      alert('Calendar saved!');
+    });
+
+    // Add event listener for adding a new event
+    addEventButton.addEventListener('click', () => addEvent());
+
+    // Load events when the page is loaded
+    loadEvents();
+  </script>
+  <a href="index_ad.html" class="go-back-button">X</a>
+</body>
+</html>

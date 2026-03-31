@@ -1,0 +1,106 @@
+body {
+    margin: 0; /* Remove default margin */
+    padding: 0; /* Remove default padding */
+    background-image: url('bg.jpg'); /* Set the background image */
+    background-size: cover; /* Scale the image to cover the entire page */
+    background-repeat: no-repeat; /* Prevent the image from repeating */
+    background-position: center; /* Center the image */
+    height: 100vh; /* Ensure the background covers the viewport height */
+    display: flex; /* Use flexbox to center content */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    backdrop-filter: blur(8px); /* Add a blur effect to the background */
+}
+
+.container {
+    margin: 40px auto;
+    width: 80%;
+    max-width: 500px;
+    background-color: rgba(255, 255, 255, 0.85); /* Semi-transparent white background */
+    padding: 30px;
+    border-radius: 10px;
+    backdrop-filter: blur(12px); /* Apply blur effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0d47a1;
+}
+
+.status-info {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.status.accepted {
+    color: green;
+    font-weight: bold;
+}
+
+.status.declined {
+    color: red;
+    font-weight: bold;
+}
+
+.status.pending {
+    color: orange;
+    font-weight: bold;
+}
+
+.error-message {
+    color: red;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 15px;
+}
+.go-back-button {
+position: absolute;
+top: 10px;
+right: 10px;
+width: 40px;
+height: 40px;
+background-color: #1976d2;
+color: #fff;
+text-align: center;
+text-decoration: none;
+border-radius: 50%;
+font-size: 20px;
+line-height: 40px;
+font-weight: bold;
+transition: background-color 0.3s ease;
+}
+.go-back-button:hover {
+ background-color: #0d47a1;
+}

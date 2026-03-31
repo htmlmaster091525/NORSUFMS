@@ -1,0 +1,89 @@
+/* General Body Styling */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-image: url('bg.jpg'); /* Set the background image */
+  background-size: cover; /* Scale the image to cover the entire page */
+  background-repeat: no-repeat; /* Prevent the image from repeating */
+  background-position: center; /* Center the image */
+  height: 96.7vh; /* Ensure the background covers the viewport height */
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  backdrop-filter: blur(8px); /* Add a blur effect to the background */
+
+}
+
+/* Page Title */
+h1 {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 2.5em;
+  color: #2c3e50;
+}
+
+/* Facilities Grid Container */
+.facilities-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Facility Card */
+.facility {
+  background-color: #3498db; /* Light Blue */
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  color: #ffffff; /* White text for contrast */
+}
+
+.facility:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Facility Image */
+.facility img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Facility Name */
+.facility-name {
+  padding: 15px;
+  font-size: 1.5em;
+  font-weight: bold;
+  text-align: center;
+  color: #ffffff; /* White text */
+  background-color: #2980b9; /* Slightly darker blue */
+  text-transform: capitalize;
+  border-top: 1px solid #1f618d; /* Darker blue for the border */
+}
+.go-back-button {
+position: absolute;
+top: 10px;
+right: 10px;
+width: 40px;
+height: 40px;
+background-color: #1976d2;
+color: #fff;
+text-align: center;
+text-decoration: none;
+border-radius: 50%;
+font-size: 20px;
+line-height: 40px;
+font-weight: bold;
+transition: background-color 0.3s ease;
+}
+.go-back-button:hover {
+ background-color: #0d47a1;
+}

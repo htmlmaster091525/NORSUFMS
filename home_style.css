@@ -1,0 +1,375 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.news-container {
+  display: flex;
+  flex-direction: row; /* Arrange items in a row */
+  flex-wrap: wrap; /* Allow wrapping if items exceed the container width */
+  gap: 50px; /* Optional: adds space between the boxes */
+  margin-top: 50px; /* Adds space above the container */
+  margin-left: 10px; /* Adds space from the left the container */
+}
+
+.news-box {
+  width: 260px;
+  height: 400px;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.news-image {
+  width: 100%;
+  height: 50%;
+}
+
+.news-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-content {
+  padding: 15px;
+  flex-grow: 1;
+}
+
+.news-content h2 {
+  font-size: 18px;
+  color: #333;
+  margin: 0 0 10px;
+}
+
+.news-content p {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 15px;
+}
+
+.news-content a {
+  font-size: 14px;
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.news-content a:hover {
+  text-decoration: underline;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 70px;
+    background: linear-gradient(45deg, #1a237e, #0277bd);
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    transition: width 0.4s ease-out, transform 0.4s ease-out;
+    overflow: hidden; /* Prevents content overflow when the sidebar is narrow */
+}
+
+.sidebar:hover {
+    transform: translateY(-10px);
+    cursor: pointer;
+    height:618px;
+    width: 250px;
+}
+
+/* Make sure the text becomes visible only when the sidebar is hovered */
+.sidebar h2,
+.sidebar a {
+    transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+}
+
+.sidebar:hover h2,
+.sidebar:hover a,
+.social .icon:hover {
+    opacity: 1; /* Show the text when hovered */
+    visibility: visible; /* Make the text visible */
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+     opacity: 0; /* Initially hidden */
+}
+
+.sidebar a {
+    width: 80%;
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 18px;
+    margin: 10px 0;
+    transition: 0.4s ease-in-out;
+     opacity: 0; /* Initially hidden */
+}
+
+.sidebar a:hover {
+    color: #3498db;
+}
+
+/* Dropdown Container */
+.dropdown {
+    width: 100%;
+}
+
+.dropdown > a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 18px;
+    margin: 1px 0;
+    padding: 10px 20px;
+    display: block;
+    transition: 0.3s ease-in-out;
+}
+
+.dropdown > a:hover {
+    color: #3498db;
+}
+
+.dropdown-menu {
+    display: none;
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    background-color: #1f3b59;
+    width: 100%;
+}
+
+.dropdown-menu li {
+    padding: 1px 10px;
+}
+
+.dropdown-menu li a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 16px;
+    display: block;
+    padding: 8px 0;
+}
+
+.dropdown-menu li a:hover {
+    color: #3498db;
+}
+
+/* Show the dropdown on hover */
+.dropdown:hover .dropdown-menu {
+    display: block;
+    transition: all 0.3s ease;
+}
+
+
+/* Ensure socials are visible and unaffected by dropdown hover */
+.sidebar:hover .social {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+
+/* Initial state for social icons */
+.social {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute; /* Ensure it does not move with dropdowns */
+    bottom: 20px; /* Position at the bottom of the sidebar */
+    left: 50%;
+    transform: translateX(-50%); /* Center horizontally */
+    list-style: none;
+    display: inline-flex;
+    transition: visibility 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+
+/* Specific rules for icons inside social */
+.social .icon {
+    position: relative;
+    background: #000;
+    border-radius: 50%;
+    padding: 15px;
+    margin: 10px;
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.4s ease-in-out;
+}
+
+/* Tooltip Name */
+.social .name {
+    position: absolute;
+    left: -6px;
+    top: 0;
+    font-size: 14px;
+    background: #ffffff;
+    color: #ffffff;
+    padding: 5px 8px;
+    border-radius: 5px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease-in-out;
+}
+
+/* Tooltip arrow */
+.social .name::before {
+    position: absolute;
+    content: "";
+    height: 8px;
+    width: 8px;
+    background: #ffffff;
+    bottom: -3px;
+    left: 50%;
+    transform: translate(-50%) rotate(45deg);
+    transition: all 0.4s ease-in-out;
+}
+
+/* Tooltip visibility on hover */
+.social .icon:hover .name {
+    top: -45px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.social .icon:hover,
+.social .icon:hover .name {
+    text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
+}
+
+.social .facebook:hover,
+.social .facebook:hover .name,
+.social .facebook:hover .name::before {
+    background: #1877f2;
+    color: #ffffff;
+}
+
+.social .google:hover,
+.social .google:hover .name,
+.social .google:hover .name::before {
+    background: #4caf50;
+    color: #ffffff;
+}
+
+.social .youtube:hover,
+.social .youtube:hover .name,
+.social .youtube:hover .name::before {
+    background: #cd201f;
+    color: #ffffff;
+}
+
+/* Top Navbar Styling */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    height: 60px;
+    background: linear-gradient(to right, #0277bd, #0288d1);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    color: #ecf0f1;
+    justify-content: space-between;
+}
+
+.logo{
+    position: relative;
+    height: 50px;
+    left:-15px;
+    width: 50px;
+}
+
+.navbar h1 {
+    color: #000;
+    position: relative;
+    left:-240px;
+    font-size: 22px;
+}
+
+.navbar a {
+    color: #000;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #1abc9c;
+}
+
+/* Content Section */
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    color: #333;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+.content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    filter: blur(7px); 
+    z-index: -1;
+}
+
+
+.content h2 {
+    color: #000;
+    margin-bottom: 15px;
+}
+
+.content p {
+    color: #000;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .navbar h1 {
+        font-size: 18px;
+    }
+
+    .content {
+        padding: 10px;
+    }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Add Schedule</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            margin-top: 20px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin - Add Schedule</h1>
+    <form action="add_schedule.php" method="POST">
+        <label for="facility">Facility</label>
+        <select id="facility" name="facility" required>
+            <option value="gym">Gym</option>
+            <option value="arena">Arena</option>
+            <option value="avr">AVR</option>
+        </select>
+        
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="event">Event</label>
+        <input type="text" id="event" name="event" placeholder="Enter event name" required>
+
+        <label for="time">Time</label>
+        <input type="time" id="time" name="time" required>
+        
+        <button type="submit">Add Schedule</button>
+    </form>
+</body>
+</html>

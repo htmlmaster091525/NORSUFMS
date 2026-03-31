@@ -1,0 +1,96 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Body Styling */
+body {
+    background: linear-gradient(135deg, #03a9f4, #311b92); /* Diagonal gradient */
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;  /* Centers content horizontally */
+    align-items: center;      /* Centers content vertically */
+    height: 100vh;            /* Full viewport height */
+    padding: 0;
+}
+
+/* Container Styling */
+.container {
+    text-align: center;
+}
+
+/* Link Container (Flexbox) */
+.link-container {
+    display: flex;
+    justify-content: center; /* Centers the links horizontally */
+    align-items: center;     /* Centers the links vertically */
+    gap: 10px;               /* Adds space between the links */
+    padding: 40px;
+    background-color: rgba(255, 255, 255, 0.3); /* 10% opacity, 90% transparent */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+
+/* Header Styling */
+h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 15px;
+}
+
+/* Navigation Links */
+h1 a {
+    text-decoration: none;
+    display: inline-block;
+    background-color: #0288d1;
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover Effect on Links */
+h1 a:hover {
+    background-color: #03a9f4;
+    transform: translateY(-5px);
+}
+
+/* Focus State */
+h1 a:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    h1 a {
+        font-size: 1.1rem;
+        padding: 12px 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 a {
+        font-size: 1rem;
+        padding: 10px 25px;
+    }
+}
+
+/* Image Styling */
+.header-image {
+    width: 150px;             /* Set the width of the image to 200px */
+    height: 150px;             /* Automatically adjust the height to maintain aspect ratio */
+    object-fit: contain;      /* Ensure the image fits inside the given dimensions */
+}
+
